@@ -33,15 +33,20 @@ export default function App() {
 
   return (
     <div className="app">
+      {/* Decorative glowing orbs behind the content */}
+      <div className="orb orb1" />
+      <div className="orb orb2" />
+      <div className="orb orb3" />
+
       <header className="header">
-        <h1>Social</h1>
+        <h1>social<span>.</span></h1>
         {session ? (
           <div className="header-right">
             <button className="btn btn-outline small" onClick={logout}>Logout</button>
             <div className="avatar me" title={session.user.username}>{session.user.username[0].toUpperCase()}</div>
           </div>
         ) : (
-          <button className="btn small" onClick={() => setShowAuth(true)}>Login</button>
+          <button className="btn btn-outline small" onClick={() => setShowAuth(true)}>Login</button>
         )}
       </header>
 
@@ -50,6 +55,12 @@ export default function App() {
           <AuthForm onAuth={handleAuth} onCancel={() => setShowAuth(false)} />
         ) : (
           <>
+            <section className="hero">
+              <span className="tag"><b>Live</b> Community feed</span>
+              <h2>Share what's on your mind</h2>
+              <p>Post updates, react to others and join the conversation.</p>
+            </section>
+
             <div className="search">
               <input placeholder="Search posts, users..." value={query} onChange={(e) => setQuery(e.target.value)} />
               <span className="search-btn"><SearchIcon /></span>
