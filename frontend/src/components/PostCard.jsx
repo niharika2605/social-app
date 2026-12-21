@@ -1,15 +1,18 @@
 import { useState } from 'react';
-import { addComment, toggleLike } from '../api.js';
+import { addComment, deletePost, toggleLike } from '../api.js';
 import { timeAgo } from '../utils.js';
-import { HeartIcon, CommentIcon, ShareIcon } from './Icons.jsx';
+import { HeartIcon, CommentIcon, ShareIcon, TrashIcon } from './Icons.jsx';
 
-export default function PostCard({ post, session, onNeedLogin, onUpdate }) {
+export default function PostCard({ post, session, onNeedLogin, onUpdate, onDelete }) {
   const [showComments, setShowComments] = useState(false);
   const [comment, setComment] = useState('');
   const [error, setError] = useState('');
   const [shared, setShared] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const me = session?.user.username;
   const liked = me && post.likes.includes(me);
+  const isOwner = session && String(post.user) === String(session.user.id);
 
   // If the post has several lines, show the first line as a gold title
   const lines = (post.text || '').split('\n');
@@ -46,6 +49,19 @@ export default function PostCard({ post, session, onNeedLogin, onUpdate }) {
     }
   };
 
+  const remove = async () => {
+    setDeleting(true);
+    setError('');
+    try {
+      await deletePost(post._id, session.token);
+      onDelete(post._id); // remove it from the feed right away
+    } catch (err) {
+      setError(err.message);
+      setDeleting(false);
+      setConfirmDelete(false);
+    }
+  };
+
   const share = async () => {
     const data = { title: 'Social post', text: `${post.username}: ${post.text || ''}`.trim() };
     try {
@@ -69,6 +85,23 @@ export default function PostCard({ post, session, onNeedLogin, onUpdate }) {
           <div className="handle">@{post.username.toLowerCase().replace(/\s+/g, '')}</div>
           <div className="muted">{timeAgo(post.createdAt)}</div>
         </div>
+
+        {/* Delete is only shown on your own posts */}
+        {isOwner && (
+          <div className="del-wrap">
+            {confirmDelete ? (
+              <div className="del-confirm">
+                <span>Delete?</span>
+                <button className="del-yes" onClick={remove} disabled={deleting}>{deleting ? '...' : 'Yes'}</button>
+                <button className="del-no" onClick={() => setConfirmDelete(false)} disabled={deleting}>No</button>
+              </div>
+            ) : (
+              <button className="del-btn" onClick={() => setConfirmDelete(true)} aria-label="Delete post" title="Delete post">
+                <TrashIcon />
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {title && <h3 className="post-title">{title}</h3>}
@@ -105,9 +138,9 @@ export default function PostCard({ post, session, onNeedLogin, onUpdate }) {
             <input placeholder="Write a comment..." value={comment} onChange={(e) => setComment(e.target.value)} maxLength={300} />
             <button className="btn small">Send</button>
           </form>
-          {error && <p className="error">{error}</p>}
         </div>
       )}
+      {error && <p className="error">{error}</p>}
     </article>
   );
 }

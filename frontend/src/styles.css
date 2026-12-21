@@ -140,3 +140,12 @@ a { color: var(--accent-soft); }
 
 @media (max-width: 480px) { .hero h2 { font-size: 1.5rem; } .orb { filter: blur(60px); } }
 @media (prefers-reduced-motion: reduce) { .orb, .card, .hero { animation: none; } }
+
+/* Delete button (own posts only) */
+.del-wrap { margin-left: auto; align-self: flex-start; }
+.del-btn { background: none; border: 1px solid transparent; color: var(--muted); border-radius: 8px; padding: 6px; cursor: pointer; display: grid; place-items: center; transition: color .2s, background .2s, border-color .2s; }
+.del-btn:hover { color: #ff6b81; background: rgba(255, 107, 129, .12); border-color: rgba(255, 107, 129, .35); }
+.del-confirm { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--muted); }
+.del-confirm button { font: inherit; font-size: .8rem; border-radius: 6px; padding: 4px 10px; cursor: pointer; border: 1px solid var(--line); background: var(--glass); color: var(--text); }
+.del-yes { background: rgba(255, 77, 109, .85) !important; border-color: transparent !important; }
+.del-confirm button:disabled { opacity: .6; cursor: not-allowed; }

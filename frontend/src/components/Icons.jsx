@@ -22,3 +22,6 @@ export const SendIcon = () => (
 export const SearchIcon = () => (
   <svg {...base}><circle cx="11" cy="11" r="8" /><path d="M21 21l-4.3-4.3" /></svg>
 );
+export const TrashIcon = () => (
+  <svg {...base} width="18" height="18"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" /></svg>
+);

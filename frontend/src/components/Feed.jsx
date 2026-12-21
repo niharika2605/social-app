@@ -47,6 +47,8 @@ export default function Feed({ session, newPost, query, filter, onNeedLogin }) {
   const updatePost = (updated) =>
     setPosts((prev) => prev.map((p) => (p._id === updated._id ? { ...p, ...updated } : p)));
 
+  const removePost = (id) => setPosts((prev) => prev.filter((p) => p._id !== id));
+
   // Search and filter chips work on the posts loaded so far
   const me = session?.user.username;
   const q = query.trim().toLowerCase();
@@ -60,7 +62,7 @@ export default function Feed({ session, newPost, query, filter, onNeedLogin }) {
   return (
     <section>
       {visible.map((p) => (
-        <PostCard key={p._id} post={p} session={session} onNeedLogin={onNeedLogin} onUpdate={updatePost} />
+        <PostCard key={p._id} post={p} session={session} onNeedLogin={onNeedLogin} onUpdate={updatePost} onDelete={removePost} />
       ))}
       {error && (
         <div className="card notice">

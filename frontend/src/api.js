@@ -22,3 +22,4 @@ export const createPost = (body, token) => request('/posts', { method: 'POST', b
 export const toggleLike = (id, token) => request(`/posts/${id}/like`, { method: 'POST', token });
 export const addComment = (id, text, token) =>
   request(`/posts/${id}/comment`, { method: 'POST', body: { text }, token });
+export const deletePost = (id, token) => request(`/posts/${id}`, { method: 'DELETE', token });

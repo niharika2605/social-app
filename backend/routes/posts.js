@@ -63,4 +63,18 @@ router.post('/:id/comment', auth, async (req, res, next) => {
   }
 });
 
+// Delete a post (only the person who created it)
+router.delete('/:id', auth, async (req, res, next) => {
+  try {
+    const post = await Post.findById(req.params.id);
+    if (!post) return res.status(404).json({ message: 'Post not found' });
+    if (String(post.user) !== String(req.user.id))
+      return res.status(403).json({ message: 'You can only delete your own posts' });
+    await post.deleteOne();
+    res.json({ message: 'Post deleted', id: req.params.id });
+  } catch (e) {
+    next(e);
+  }
+});
+
 module.exports = router;
